@@ -37,7 +37,7 @@ const FARM_TEXT={
   board:'Өвөө эмээгийн даалгавар',claim:'Шагнал авах',
   upcoming:'Шинэ даалгавар удахгүй',now:'Одооноос эхлэн',
   reward:'Шагнал: ',hay:' өвс',xp:' оноо',
-  played:'Тоглосон: ',hour:' ц ',minute:' мин',
+  save:'Ахицаа хадгалах',count:'Хэдэн хүн тоглож байгааг нэргүйгээр тоолдог.',played:'Тоглосон: ',hour:' ц ',minute:' мин',
   progress:{title:'Миний ахиц',close:'Хаах',days:' өдөр',streak:' өдөр дараалан',rows:['Тоглосон хугацаа','Түвшин','Үхэр','Хонь','Ямаа','Гэр','Хот','Дуусгасан даалгавар','Өдөр тутмын ажил','Өглөөний цай']},
   newUnlock:'Шинэ: ',nextUnlock:'Дараагийн нээлт: ',level:'-р түвшин — ',
   soon:' (удахгүй)',later:'Удахгүй: адуу, тэмээ, модон байшин',
@@ -528,7 +528,7 @@ style.textContent=`
 #farmTabs [aria-selected="true"]{background:#d8b77b}#farmMarketPanel[hidden],#farmBuildPanel[hidden],#farmTabs[hidden]{display:none}
 .herd-detail{position:relative;padding-left:26px}.herd-icon{position:absolute;inset:0 auto auto 0;width:20px;height:20px}
 .farm-shop-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:7px;padding:10px 0;border-bottom:1px solid #d8c5a4}.farm-shop-row canvas{position:static;inset:auto;touch-action:manipulation;width:48px;height:48px;flex-shrink:0}.farm-shop-row strong,.farm-shop-row small{display:block;overflow-wrap:anywhere}.farm-shop-row small{font-size:11px;line-height:1.5}.farm-shop-row button{min-height:48px;min-width:58px;padding:8px}.farm-shop-row button:disabled{opacity:.5}
-#progressDialog{padding:16px;max-height:90svh}#progressDialog h2{font-size:22px;margin:0}#progressRows{margin:8px 0 0;font-size:13px;font-variant-numeric:tabular-nums}#progressRows>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #d0a467}#progressRows dt{min-width:0;overflow-wrap:anywhere}#progressRows dd{margin:0;text-align:right;flex-shrink:0;font-weight:bold}
+#progressDialog{padding:16px;max-height:90svh}#progressDialog h2{font-size:22px;margin:0}#progressRows{margin:8px 0 0;font-size:13px;font-variant-numeric:tabular-nums}#progressRows>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #d0a467}#progressRows dt{min-width:0;overflow-wrap:anywhere}#progressRows dd{margin:0;text-align:right;flex-shrink:0;font-weight:bold}#progress-house dt{flex:0 0 90px;overflow-wrap:normal}#progress-house dd{max-width:62%;flex-shrink:1}.menu-panel a{display:block;min-height:44px;padding:12px;color:inherit;text-decoration:none}.menu-panel small{display:block;max-width:220px;font-size:11px;line-height:1.4}
 `;
 const card=make('section','farmCard',$('questSteps'));card.hidden=true;card.setAttribute('aria-label',FARM_TEXT.board);
 const heading=make('div','farmHeading',card),face=make('div','farmFace',heading);
@@ -544,7 +544,7 @@ const dailyBox=make('section','farmDaily',$('questSteps')),dailyTitle=make('b','
 text(dailyTitle,FARM_TEXT.dailyTasks.title);dailyBox.hidden=true;
 const unlock=make('p','farmUnlock',$('levelDialog')),played=make('span','farmPlayed',$('menuPanel'));
 const progressButton=make('button','progressButton',$('menuPanel')),progressDialog=make('dialog','progressDialog',$('app')),progressTop=make('div','progressTop',progressDialog);
-progressTop.className='dialog-top';progressButton.type='button';text(progressButton,FARM_TEXT.progress.title);progressButton.setAttribute('aria-controls',progressDialog.id);
+progressTop.className='dialog-top';progressButton.type='button';text(progressButton,FARM_TEXT.progress.title);if($('saveLink'))text($('saveLink'),FARM_TEXT.save);if($('countNote'))text($('countNote'),FARM_TEXT.count);progressButton.setAttribute('aria-controls',progressDialog.id);
 const progressTitle=make('h2','progressTitle',progressTop),progressClose=make('button','progressClose',progressTop),progressRows=make('dl','progressRows',progressDialog);
 text(progressTitle,FARM_TEXT.progress.title);progressDialog.setAttribute('aria-labelledby',progressTitle.id);progressClose.type='button';progressClose.className='close';text(progressClose,'×');progressClose.setAttribute('aria-label',FARM_TEXT.progress.close);
 const progressValues=FARM_TEXT.progress.rows.map((label,i)=>{const row=make('div','progressRow'+i,progressRows);text(make('dt','progressLabel'+i,row),label);return make('dd','progressValue'+i,row);});
