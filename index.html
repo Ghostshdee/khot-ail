@@ -79,7 +79,7 @@ canvas{position:absolute;inset:0;touch-action:none}
 <aside class="storm-warning" hidden role="status">Цасан шуурга ойртож байна — өвсөө нөөцлөөрэй</aside>
 <div class="field-labels"><div class="capacity" id="capacity">Хашаа 2 / 4</div></div><div class="storage" id="storage" hidden>Хадгалалт боломжгүй байна. Энэ удаагийн явц хуудсыг хаахад алдагдана.</div>
 </div>
-<div class="hud hud-bottom" id="bottomHud"><section class="storage-panel" id="storagePanel" aria-label="Агуулах" hidden><div class="storage-top"><span>Агуулах</span><button class="close" id="storageClose" aria-label="Болих">✕</button></div><div class="storage-grid"><button class="storage-item" id="store-gerSmall"><img src="assets/v5/ger.webp" alt=""><span>Бага гэр</span></button><button class="storage-item" id="store-shed"><canvas id="store-art-shed" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-shed" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 20L24 5l19 15v23H5Z" fill="#b68d61" stroke="#8299aa" stroke-width="3"/></svg><span>Саравч</span></button><button class="storage-item" id="store-well"><canvas id="store-art-well" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-well" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 42V15h30v27M5 15L24 3l19 12" fill="#f6fbff" stroke="#967148" stroke-width="4"/><ellipse cx="24" cy="34" rx="14" ry="7" fill="#aebbc1"/><ellipse cx="24" cy="32" rx="10" ry="4" fill="#526c7c"/></svg><span>Худаг</span></button><button class="storage-item" id="store-solar"><canvas id="store-art-solar" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-solar" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 29v14M13 43h22" stroke="#8295a5" stroke-width="4"/><path d="M8 6h30l5 29H3Z" fill="#386c97" stroke="#b7cbdc" stroke-width="2"/><path d="M6 16h34M4 25h38M18 6l-2 29M28 6l3 29" stroke="#b7cbdc"/></svg><span>Нарны панель</span></button><button class="storage-item" id="store-dish"><canvas id="store-art-dish" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-dish" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 28v15M14 43h20" stroke="#8295a5" stroke-width="4"/><ellipse cx="23" cy="20" rx="13" ry="18" transform="rotate(-30 23 20)" fill="#f6faff" stroke="#8295a5" stroke-width="2"/><path d="M23 25L36 8" stroke="#8295a5" stroke-width="3"/></svg><span>Антен</span></button><button class="storage-item" id="store-bike"><canvas id="store-art-bike" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-bike" viewBox="0 0 48 48" aria-hidden="true"><g fill="#465765"><circle cx="10" cy="35" r="9"/><circle cx="38" cy="35" r="9"/></g><path d="M10 35l9-16 11 16H10l17-22 11 22M27 13h8" fill="none" stroke="#b9b8a9" stroke-width="3"/><path d="M13 18h17l-5 8H14Z" fill="#b34e37"/></svg><span>Мотоцикл</span></button></div></section><div class="hint" id="hint">Өлссөн үнээг товшиж тэжээгээрэй · 0.25 боодол өвс</div><footer><button class="action" id="milkAll"><i class="game-icon icon-milk" aria-hidden="true"></i>Саах<em id="readyCount">Бэлэн 0</em></button><button class="action" id="feedAll"><i class="game-icon icon-hay" aria-hidden="true"></i>Тэжээх<em id="hungryCount">Өлссөн 2</em></button><button class="action" id="market"><i class="game-icon icon-market" aria-hidden="true"></i>Зах<em>Зарах · Авах</em></button><button class="action" id="build"><i class="game-icon icon-hammer" aria-hidden="true"></i>Барих<em>Хашаа томсгох</em></button><button class="action" id="buildDone" hidden><span class="build-symbol" aria-hidden="true">✓</span>Болсон</button><button class="action" id="buildCancel" hidden><span class="build-symbol" aria-hidden="true">✕</span>Болих</button><button class="action" id="buildStorage" aria-expanded="false" aria-controls="storagePanel" hidden><span class="build-symbol" aria-hidden="true">▣</span>Агуулах</button><button class="action" id="buildExpand" hidden><i class="game-icon icon-hammer" aria-hidden="true"></i>Томсгох</button></footer></div><div id="toast" role="status" aria-live="polite"></div>
+<div class="hud hud-bottom" id="bottomHud"><section class="storage-panel" id="storagePanel" aria-label="Агуулах" hidden><div class="storage-top"><span>Агуулах</span><button class="close" id="storageClose" aria-label="Болих">✕</button></div><div class="storage-grid"><button class="storage-item" id="store-gerSmall"><img src="assets/v5/ger.webp" alt=""><span>Бага гэр</span></button><button class="storage-item" id="store-shed"><canvas id="store-art-shed" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-shed" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 20L24 5l19 15v23H5Z" fill="#b68d61" stroke="#8299aa" stroke-width="3"/></svg><span>Модон саравч</span></button><button class="storage-item" id="store-well"><canvas id="store-art-well" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-well" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 42V15h30v27M5 15L24 3l19 12" fill="#f6fbff" stroke="#967148" stroke-width="4"/><ellipse cx="24" cy="34" rx="14" ry="7" fill="#aebbc1"/><ellipse cx="24" cy="32" rx="10" ry="4" fill="#526c7c"/></svg><span>Худаг</span></button><button class="storage-item" id="store-solar"><canvas id="store-art-solar" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-solar" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 29v14M13 43h22" stroke="#8295a5" stroke-width="4"/><path d="M8 6h30l5 29H3Z" fill="#386c97" stroke="#b7cbdc" stroke-width="2"/><path d="M6 16h34M4 25h38M18 6l-2 29M28 6l3 29" stroke="#b7cbdc"/></svg><span>Нарны панель</span></button><button class="storage-item" id="store-dish"><canvas id="store-art-dish" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-dish" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 28v15M14 43h20" stroke="#8295a5" stroke-width="4"/><ellipse cx="23" cy="20" rx="13" ry="18" transform="rotate(-30 23 20)" fill="#f6faff" stroke="#8295a5" stroke-width="2"/><path d="M23 25L36 8" stroke="#8295a5" stroke-width="3"/></svg><span>Антен</span></button><button class="storage-item" id="store-bike"><canvas id="store-art-bike" width="88" height="88" hidden aria-hidden="true"></canvas><svg id="store-fallback-bike" viewBox="0 0 48 48" aria-hidden="true"><g fill="#465765"><circle cx="10" cy="35" r="9"/><circle cx="38" cy="35" r="9"/></g><path d="M10 35l9-16 11 16H10l17-22 11 22M27 13h8" fill="none" stroke="#b9b8a9" stroke-width="3"/><path d="M13 18h17l-5 8H14Z" fill="#b34e37"/></svg><span>Мотоцикл</span></button></div></section><div class="hint" id="hint">Өлссөн үнээг товшиж тэжээгээрэй · 0.25 боодол өвс</div><footer><button class="action" id="milkAll"><i class="game-icon icon-milk" aria-hidden="true"></i>Саах<em id="readyCount">Бэлэн 0</em></button><button class="action" id="feedAll"><i class="game-icon icon-hay" aria-hidden="true"></i>Тэжээх<em id="hungryCount">Өлссөн 2</em></button><button class="action" id="market"><i class="game-icon icon-market" aria-hidden="true"></i>Зах<em>Зарах · Авах</em></button><button class="action" id="build"><i class="game-icon icon-hammer" aria-hidden="true"></i>Барих<em>Хашаа томсгох</em></button><button class="action" id="buildDone" hidden><span class="build-symbol" aria-hidden="true">✓</span>Болсон</button><button class="action" id="buildCancel" hidden><span class="build-symbol" aria-hidden="true">✕</span>Болих</button><button class="action" id="buildStorage" aria-expanded="false" aria-controls="storagePanel" hidden><span class="build-symbol" aria-hidden="true">▣</span>Агуулах</button><button class="action" id="buildExpand" hidden><i class="game-icon icon-hammer" aria-hidden="true"></i>Томсгох</button></footer></div><div id="toast" role="status" aria-live="polite"></div>
 </main>
 <dialog id="marketDialog" aria-labelledby="marketTitle"><div class="dialog-top"><h2 id="marketTitle">Айлын зах</h2><button class="close" data-close aria-label="Хаах">×</button></div><p id="marketBalance"></p><p>1 боодол өвс = 4 удаагийн тэжээл.</p><div class="shop-row"><div><strong>Сүү зарах</strong><small><span id="milkPrice"></span> · Бүгдийг зарна</small></div><button class="shop-button" id="sell">Зарах</button></div><div class="shop-row"><div><strong>Өвс авах</strong><small><span id="hayPrice"></span></small></div><button class="shop-button" id="buyHay">1 өвс</button></div><div class="shop-row"><div><strong>Өвс авах</strong><small><span id="hayTenPrice"></span></small></div><button class="shop-button" id="buyHayTen">10 өвс</button></div><div class="shop-row"><div><strong>Үнээ авах</strong><small id="cowCapacity">Хашааны багтаамж 4</small></div><button class="shop-button" id="buyCow">Үнээ</button></div></dialog>
 <dialog id="buildDialog" aria-labelledby="buildTitle"><div class="dialog-top"><h2 id="buildTitle">Хашаа томсгох</h2><button class="close" data-close aria-label="Хаах">×</button></div><p id="buildText">Хашааны багтаамж 4 → 6 үнээ болно.</p><button class="shop-button" id="expand">Томсгох</button></dialog>
@@ -125,7 +125,7 @@ let count=0;for(const cow of targets){if(status(cow,now)==='hungry'&&s.hay>=FEED
 changed=count>0;message=count?`${count} үнээ тэжээлээ. 20 секундийн дараа саана.`:s.hay===0?'Өвс дууслаа. Захаас өвс аваарай.':'Өлссөн үнээ алга.';
 }else if(action==='milk'){
 let count=0;for(const cow of targets){if(status(cow,now)==='ready'){cow.fedAt=null;s.milk+=3;count++;}}
-   changed=count>0;message=count?`${count} үнээ саалаа. +${count*3} литр сүү`:'Саахад бэлэн үнээ алга. Тэжээгээд түр хүлээгээрэй.';
+ changed=count>0;message=count?`${count} үнээ саалаа. +${count*3} литр сүү`:'Саахад бэлэн үнээ алга. Тэжээгээд түр хүлээгээрэй.';
 }else if(action==='sell'){
 const bonus=milkBonusActive(now)?PRICES.milkBonus:0;
    changed=s.milk>0;message=changed?`${s.milk} литр сүү зарлаа. +${money(s.milk*PRICES.milk)}${bonus?` · Өвлийн урамшуулал +${money(s.milk*bonus)}`:''}`:'Зарах сүү алга.';if(changed){s.money+=s.milk*(PRICES.milk+bonus);s.milk=0;s.sold=true;}
@@ -339,34 +339,34 @@ function expand(s,b,now=Date.now()){
 if(!b.active||required(s))return {state:s,build:b,changed:false,message:''};
 if(!Layout.canExpand(s))return {state:s,build:b,changed:false,message:s.capacity===6?'Хашаа бүрэн томорсон байна.':'Хашаа томсгох зай алга. Ойрын зүйлээ зөөнө үү.'};
 return {...Actions.act(s,'expand',now),build:b};
- }
- return {closed,required,dimensions,nearest,take,enter,select,move,valid,preview,confirm,cancel,expand};
+}
+return {closed,required,dimensions,nearest,take,enter,select,move,valid,preview,confirm,cancel,expand};
 })();
 // Түвшин, оноо нь үндсэн дүрэм, хадгалалтаас тусдаа цэвэр тооцоо.
 const Progress = (() => {
- const KEY='khot-ail-v5-progress',MAX_LEVEL=40,MAX_XP=86170;
- const fresh=()=>({version:1,xp:0,level:1,claimed:[]});
- const amount=n=>Number.isSafeInteger(n)&&n>0?n:0;
- const threshold=n=>!Number.isInteger(n)||n<1||n>=40?0:n<10?30+25*(n-1):n<20?300+100*(n-10):1500+250*(n-20);
- function floorXp(level){let xp=0;for(let n=1;n<Math.min(40,level);n++)xp+=threshold(n);return xp;}
- function levelFromXp(xp){let level=1,total=0;while(level<40&&total+threshold(level)<=amount(xp))total+=threshold(level++);return level;}
- const xpToNext=threshold;
- function xpFor(action,n=0){n=amount(n);return action==='feed'?n:action==='milk'?n*2:action==='sell'?Math.floor(n/2):action==='place'?n*5:action==='step'?n*20:0;}
- const reward=level=>Number.isInteger(level)&&level>=2&&level<=40?{money:100000*level,hay:2}:{money:0,hay:0};
- const rank=level=>level>=30?'Улсын аварга малчин':level>=20?'Сумын шилдэг малчин':level>=10?'Дархан малчин':level>=5?'Туршлагатай малчин':'Шинэ малчин';
- function valid(p){return Boolean(p&&p.version===1&&Number.isSafeInteger(p.xp)&&p.xp>=0&&p.xp<=MAX_XP&&p.level===levelFromXp(p.xp)&&Array.isArray(p.claimed)&&new Set(p.claimed).size===p.claimed.length&&p.claimed.every(n=>Number.isInteger(n)&&n>=2&&n<=p.level));}
- function parse(raw){try{const p=JSON.parse(raw);return valid(p)?{version:1,xp:p.xp,level:p.level,claimed:[...p.claimed]}:fresh();}catch{return fresh();}}
- function apply(p,xp){
-  p=valid(p)?p:fresh();const total=Math.min(MAX_XP,p.xp+amount(xp)),level=levelFromXp(total),claimed=[...p.claimed],levels=[],sum={money:0,hay:0};
-  for(let n=p.level+1;n<=level;n++)if(!claimed.includes(n)){const r=reward(n);claimed.push(n);levels.push(n);sum.money+=r.money;sum.hay+=r.hay;}
-  return {progress:{version:1,xp:total,level,claimed},levels,reward:sum};
- }
- function earned(before,after,action,changed){
-  if(!changed)return 0;
-  const count=action==='feed'||action==='milk'?after.cows.filter((c,i)=>before.cows[i]&&c.fedAt!==before.cows[i].fedAt).length:action==='sell'?before.milk-after.milk:action==='place'?after.layout.filter(i=>!before.layout.some(p=>p.id===i.id)&&before.storage.includes(i.type)).length:0;
-  return xpFor(action,count)+xpFor('step',after.steps.filter((done,i)=>done&&!before.steps[i]).length);
- }
- return {KEY,MAX_LEVEL,MAX_XP,fresh,threshold,floorXp,levelFromXp,xpToNext,xpFor,reward,rank,valid,parse,apply,earned};
+const KEY='khot-ail-v5-progress',MAX_LEVEL=40,MAX_XP=86170;
+const fresh=()=>({version:1,xp:0,level:1,claimed:[]});
+const amount=n=>Number.isSafeInteger(n)&&n>0?n:0;
+const threshold=n=>!Number.isInteger(n)||n<1||n>=40?0:n<10?30+25*(n-1):n<20?300+100*(n-10):1500+250*(n-20);
+function floorXp(level){let xp=0;for(let n=1;n<Math.min(40,level);n++)xp+=threshold(n);return xp;}
+function levelFromXp(xp){let level=1,total=0;while(level<40&&total+threshold(level)<=amount(xp))total+=threshold(level++);return level;}
+const xpToNext=threshold;
+function xpFor(action,n=0){n=amount(n);return action==='feed'?n:action==='milk'?n*2:action==='sell'?Math.floor(n/2):action==='place'?n*5:action==='step'?n*20:0;}
+const reward=level=>Number.isInteger(level)&&level>=2&&level<=40?{money:100000*level,hay:2}:{money:0,hay:0};
+const rank=level=>level>=30?'Улсын аварга малчин':level>=20?'Сумын шилдэг малчин':level>=10?'Дархан малчин':level>=5?'Туршлагатай малчин':'Шинэ малчин';
+function valid(p){return Boolean(p&&p.version===1&&Number.isSafeInteger(p.xp)&&p.xp>=0&&p.xp<=MAX_XP&&p.level===levelFromXp(p.xp)&&Array.isArray(p.claimed)&&new Set(p.claimed).size===p.claimed.length&&p.claimed.every(n=>Number.isInteger(n)&&n>=2&&n<=p.level));}
+function parse(raw){try{const p=JSON.parse(raw);return valid(p)?{version:1,xp:p.xp,level:p.level,claimed:[...p.claimed]}:fresh();}catch{return fresh();}}
+function apply(p,xp){
+p=valid(p)?p:fresh();const total=Math.min(MAX_XP,p.xp+amount(xp)),level=levelFromXp(total),claimed=[...p.claimed],levels=[],sum={money:0,hay:0};
+for(let n=p.level+1;n<=level;n++)if(!claimed.includes(n)){const r=reward(n);claimed.push(n);levels.push(n);sum.money+=r.money;sum.hay+=r.hay;}
+return {progress:{version:1,xp:total,level,claimed},levels,reward:sum};
+}
+function earned(before,after,action,changed){
+if(!changed)return 0;
+const count=action==='feed'||action==='milk'?after.cows.filter((c,i)=>before.cows[i]&&c.fedAt!==before.cows[i].fedAt).length:action==='sell'?before.milk-after.milk:action==='place'?after.layout.filter(i=>!before.layout.some(p=>p.id===i.id)&&before.storage.includes(i.type)).length:0;
+return xpFor(action,count)+xpFor('step',after.steps.filter((done,i)=>done&&!before.steps[i]).length);
+}
+return {KEY,MAX_LEVEL,MAX_XP,fresh,threshold,floorXp,levelFromXp,xpToNext,xpFor,reward,rank,valid,parse,apply,earned};
 })();
 // Эхлэл: тусдаа хадгалалт.
 const Intro=(()=>{
