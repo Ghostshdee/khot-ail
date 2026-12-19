@@ -1,0 +1,16 @@
+{
+  "name": "Хот айл",
+  "short_name": "Хот айл",
+  "lang": "mn",
+  "description": "Дөрвөн улиралд малаа маллаж, хот айлаа хөгжүүлээрэй.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#3899ec",
+  "background_color": "#c8e6fa",
+  "icons": [
+    {"src":"icons/game-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/game-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
