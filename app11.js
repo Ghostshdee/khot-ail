@@ -1,6 +1,8 @@
 'use strict';
 (()=>{
 document.addEventListener('pointerdown',()=>{let s=document.createElement('script');s.src='aya11.js';document.head.appendChild(s)},{once:true});
+// 11.11: өдөр шөнө, цаг агаар, амьд нээлт. Удаан сүлжээнд татахгүй; ачаалагдахгүй бол тоглоом хэвээр ажиллана.
+if(document.getElementById('scene')&&!(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))){const s=document.createElement('script');s.src='gerel11.js';document.head.appendChild(s);}
 const mode=window.matchMedia('(display-mode: standalone)');
 const installed=()=>mode.matches||navigator.standalone;
 const sw=navigator.serviceWorker;
