@@ -3,6 +3,18 @@
 document.addEventListener('pointerdown',()=>{let s=document.createElement('script');s.src='aya11.js';document.head.appendChild(s)},{once:true});
 // 11.11: өдөр шөнө, цаг агаар, амьд нээлт. Удаан сүлжээнд татахгүй; ачаалагдахгүй бол тоглоом хэвээр ажиллана.
 if(document.getElementById('scene')&&!(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))){const s=document.createElement('script');s.src='gerel11.js';document.head.appendChild(s);}
+// 12.0: Цагаан сарын баяр — зөвхөн энэ хугацаанд ачаална (Улаанбаатарын огноо; sar12.js-ийн SAR-тай ижил байх ёстой). Гэрийн сүлжээнд ?sar=2027-02-07 гэж урьдчилж үзнэ.
+const ub=/^(localhost$|127\.|10\.|192\.168\.|100\.\d+\.\d+\.\d+$)/.test(location.hostname)&&new URLSearchParams(location.search).get('sar')||new Date(Date.now()+288e5).toISOString().slice(0,10);
+if(document.getElementById('scene')&&ub>='2027-01-28'&&ub<='2027-02-21'){const s=document.createElement('script');s.src='sar12.js';document.head.appendChild(s);}
+// 12.1: гэрээ барьчихсан тоглогч цэснээс 3D гэр барих тоглоомыг дахин тоглоно. Ахиц, хадгалалтад хүрэхгүй.
+const menu=document.getElementById('menuPanel');
+if(menu&&document.getElementById('scene')){
+ const b=document.createElement('button');b.type='button';b.id='gerAgain';b.className='reset';b.style.marginBottom='5px';b.textContent='🏕️ Гэр барих 3D';
+ const show=()=>{b.hidden=typeof state==='undefined'||state.stage==='empty';},note=t=>{if(typeof toast==='function')toast(t);};
+ const play=()=>{if(!window.Ger3D?.supported())return note('Энэ утсанд 3D ажиллахгүй байна.');Ger3D.open({practice:true,season:typeof seasonKey==='string'?seasonKey:'summer',child:typeof intro==='object'?intro.child:'son',onClose(){document.getElementById('menuButton')?.focus();}});};
+ b.onclick=()=>{menu.hidden=true;document.getElementById('menuButton').setAttribute('aria-expanded','false');if(window.Ger3D)return play();if(b.dataset.busy)return;b.dataset.busy='1';note('3D тал нутаг ачаалж байна…');const s=document.createElement('script');s.src='ger12.js';s.onload=()=>{delete b.dataset.busy;play();};s.onerror=()=>{delete b.dataset.busy;s.remove();note('Татаж чадсангүй. Сүлжээгээ шалгаад дахин оролдоорой.');};document.head.appendChild(s);};
+ document.getElementById('menuButton')?.addEventListener('click',show);show();menu.insertBefore(b,menu.firstChild);
+}
 const mode=window.matchMedia('(display-mode: standalone)');
 const installed=()=>mode.matches||navigator.standalone;
 const sw=navigator.serviceWorker;

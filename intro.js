@@ -101,7 +101,7 @@ const INTRO_TEXT={
   ],
   "P7": [
     "Эсгий дээвэр",
-    "Униний дээгүүр тавих гурван эсгий — баруун, хойд, зүүн"
+    "Унины дээгүүр тавих гурван эсгий — баруун, хойд, зүүн"
   ],
   "P8": [
     "Цагаан бүрээс",
@@ -861,9 +861,97 @@ function pointIntro(target, host) {
   }
 }
 
+// ── 12.1: гэр барих 3D (ger12.js). Хүү, охин сонгож, комикс уншиж байх хооронд ард татна.
+// Бэлэн болоогүй, удаан сүлжээтэй, эсвэл 3D дэмждэггүй утсанд доорх 2D хувилбар хэвээр ажиллана.
+let ger3DState = 0; // 0 — эхлээгүй, 1 — татаж байна, 2 — бэлэн, -1 — боломжгүй
+
+function loadGer3D() {
+  const net = navigator.connection;
+  if (ger3DState || !intro.active || state.stage !== 'empty') return;
+  ger3DState = -1;
+  if (net?.saveData || /2g/.test(net?.effectiveType)) return;
+  const script = document.createElement('script');
+  script.src = 'ger12.js';
+  script.fetchPriority = 'low';
+  script.onload = () => {
+    if (ger3DState !== 1) return; // хугацаа хэтэрч 2D эхэлсэн
+    ger3DState = window.Ger3D?.supported() ? 2 : -1;
+    refreshIntro();
+  };
+  script.onerror = () => {
+    ger3DState = -1;
+    refreshIntro();
+  };
+  ger3DState = 1;
+  document.head.appendChild(script);
+}
+
+// Гэрээ барьж эхлэхэд 3D татагдаж дуусаагүй бол түр хүлээнэ; 8 секундээс удвал 2D-ээр эхэлнэ.
+let ger3DDeadline = 0;
+
+function waitGer3D() {
+  if (!intro.ger || ger3DState !== 1) return false;
+  if (!ger3DDeadline) {
+    ger3DDeadline = Date.now() + 8000;
+    setTimeout(refreshIntro, 8020);
+  }
+  if (Date.now() < ger3DDeadline) return true;
+  ger3DState = -1;
+  return false;
+}
+
+function showGerWait(on) {
+  let box = $('gerWait');
+  if (on && !box) {
+    box = document.createElement('div');
+    box.id = 'gerWait';
+    box.setAttribute('role', 'status');
+    box.textContent = 'Тал нутаг руу нүүж байна…';
+    box.style.cssText = 'position:fixed;inset:0;z-index:59;display:grid;place-items:center;font:bold 18px Georgia,serif;color:#5a2f16;background:linear-gradient(#8fc6ee,#dcecf5 56%,#d9d8b4 57%,#b9c58a)';
+    document.body.appendChild(box);
+  } else if (!on && box) setTimeout(() => box.remove(), window.Ger3D?.live ? 600 : 0);
+}
+
+function openGer3D() {
+  const ger = intro.ger;
+  if (!ger || !intro.active || state.stage !== 'empty') return false;
+  if (window.Ger3D?.live) return true;
+  if (ger3DState !== 2) return false;
+  buildMode = Build.move(state, Build.enter(state), ger.x, ger.y);
+  if (ger.step === 10 && ger.piece) { // төгсгөлийн үеэр хуудас дахин нээгдсэн
+    skipGerBuilding();
+    return true;
+  }
+  Ger3D.open({
+    season: seasonKey, child: intro.child, step: ger.step || 1, piece: ger.piece || 0,
+    onProgress(step, piece) {
+      if (!intro.ger) return;
+      Object.assign(intro.ger, {step, piece});
+      saveIntro();
+    },
+    onBuilt() {
+      intro.blessed = true;
+      saveIntro();
+    },
+    onClose(why) {
+      if (why === 'fail') ger3DState = -1; // үлдсэнийг нь 2D-ээр үргэлжлүүлнэ
+      else skipGerBuilding();
+      updateGerBuilding();
+    }
+  });
+  return true;
+}
+
 function renderIntro() {
   if (!introReady) return;
   if (renderIntroSetup()) return;
+  const opened = openGer3D();
+  const waiting = !opened && waitGer3D();
+  showGerWait(waiting);
+  if (opened || waiting) {
+    for (const id of ['intro', 'introArrow', 'introBuild', 'introPopup']) $(id).hidden = true;
+    if (waiting || window.Ger3D?.live) return;
+  }
   loadIntroArtwork();
   renderGerBuilding();
   if (intro.active && (gerPopupPart || gerBlessingPage >= 0)) {
@@ -908,11 +996,21 @@ function renderIntro() {
 function loadIntroArtwork() {
   if (introArtLoaded || !intro.active || firstPending || intro.setup) return;
   introArtLoaded = true;
-  for (const [name, source] of Object.entries(INTRO_ART)) {
-    const image = $('intro-' + name);
-    image.onload = image.onerror = refreshIntro;
-    image.src = source;
-  }
+  for (const [name, source] of Object.entries(INTRO_ART)) if (!name.startsWith('ger-stage')) loadIntroImage(name, source);
+}
+
+function loadIntroImage(name, source) {
+  const image = $('intro-' + name);
+  image.onload = image.onerror = refreshIntro;
+  image.src = source;
+}
+
+// 2D шатны 9 зургийг зөвхөн 3D ажиллахгүй үед татна.
+let gerStagesLoaded = false;
+function loadGerStages() {
+  if (gerStagesLoaded) return;
+  gerStagesLoaded = true;
+  for (const [name, source] of Object.entries(INTRO_ART)) if (name.startsWith('ger-stage')) loadIntroImage(name, source);
 }
 
 function advanceIntro() {
@@ -941,6 +1039,8 @@ function initializeIntroUI() {
   }
   introReady = true;
   loadIntroArtwork();
+  if (intro.ger) guardIntro(loadGer3D);
+  else setTimeout(() => guardIntro(loadGer3D), 1200);
   refreshIntro();
   if (intro.setup === 'choice') introElement('SetupTitle').focus();
   if (intro.setup === 'form') introElement('FormTitle').focus();
@@ -985,6 +1085,7 @@ function focusGerBuilding() {
 
 function startGerBuilding() {
   let used = false;
+  guardIntro(loadGer3D);
   guardIntro(() => {
     if (!introReady || !intro.active || state.stage !== 'empty' || !Build.valid(state, buildMode)) return;
     used = true;
@@ -1010,6 +1111,7 @@ function renderGerBuilding() {
   setGerBuilding(!!ger);
   hideIntroElement('Build', !ger);
   if (ger) {
+    loadGerStages();
     if (!gerSavedView) {
       ger.step = ger.step || 1;
       ger.piece = ger.piece || 0;
