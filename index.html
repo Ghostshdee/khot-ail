@@ -454,7 +454,7 @@ try{farmUI?.render();}catch{farmFail();}
 }
 
 function buildCenter(){if(!size.width)return {u:20,v:20};const p=Camera.toWorld(view,{x:size.width/2,y:size.height/2});return Camera.unproject(p.x,p.y);}
-function setStorage(open){$('storagePanel').hidden=!open;$('buildStorage').setAttribute('aria-expanded',String(open));}
+function setStorage(open){if(open)showArt();$('storagePanel').hidden=!open;$('buildStorage').setAttribute('aria-expanded',String(open));}
 function updateBuild(){
 for(const id of ['milkAll','feedAll','market','build'])$(id).hidden=buildMode.active;
 for(const id of ['buildDone','buildCancel','buildStorage','buildExpand'])$(id).hidden=!buildMode.active;
@@ -462,7 +462,7 @@ $('buildDone').setAttribute('data-invalid',String(Boolean(buildMode.selection&&!
 $('buildStorage').disabled=!buildMode.active||Build.required(state)||!state.storage.length;
 $('buildExpand').disabled=!buildMode.active||Build.required(state)||state.capacity!==4||state.money<PRICES.expand;
 $('hint').hidden=buildMode.active&&!Build.required(state);
-for(const type of ['gerSmall','shed','well','solar','dish','bike'])$('store-'+type).hidden=!state.storage.includes(type);
+for(const type of ['gerSmall','shed','well','solar','dish','bike']){$('store-'+type).hidden=!state.storage.includes(type);if(!idleArt(type))startArtwork(art(type));}
 if(!buildMode.active||$('buildStorage').disabled)setStorage(false);
 }
 function applyBuild(result){const before=state;state=result.state;buildMode=result.build;recordProgress(before,result,'place');setStorage(false);if(result.changed)save();if(result.message)toast(result.message);update();}
@@ -480,7 +480,7 @@ $('questToggle').addEventListener('click',()=>{const open=$('questSteps').hidden
 document.addEventListener('pointerdown',e=>{if(!$('menuPanel').contains(e.target)&&!$('menuButton').contains(e.target))setMenu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menuPanel').hidden){e.preventDefault();setMenu(false,true);}});
 for(const [id,action] of [['milkAll','milk'],['feedAll','feed'],['sell','sell'],['buyHay','hay'],['buyHayTen','hayTen'],['buyCow','cow'],['expand','expand']])$(id).addEventListener('click',()=>doAction(action));
-for(const [id,panel] of [['market','marketDialog'],['reset','resetDialog']])$(id).addEventListener('click',()=>{update();openDialog(panel);});
+for(const [id,panel] of [['market','marketDialog'],['reset','resetDialog']])$(id).addEventListener('click',()=>{if(id==='market')showArt();update();openDialog(panel);});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{checkSuccess();introUI?.render();}));
 $('confirmReset').addEventListener('click',()=>{state=Rules.fresh();progress=Progress.fresh();pendingLevels=[];buildMode=Build.enter(state,buildCenter());introUI?.reset();intro={...intro,...Intro.fresh(),welcomed:false,child:intro.child,comic:true};try{farmUI?.reset();}catch{farmFail();}save();$('levelDialog').close();$('resetDialog').close();update();toast('Шинэ хот айлдаа тавтай морил!');});
@@ -510,9 +510,12 @@ if(ready){const g=c.getContext('2d'),k=Math.min(c.width/s.w,c.height/s.h);g.clea
 
 const artNames=[...Object.keys(SPRITES).filter(n=>!n.endsWith('-nosnow')&&!/^(sheep-|goat-|fold-|icons-v7$)/.test(n)),'icons'],firstArt=new Set([...terrainNames,'icons','ger','cow',art('pen-'+state.capacity+'-back'),art('pen-'+state.capacity+'-front')]);
 const ambientNames=artNames.slice(-13,-1);
+// Байрлуулаагүй чимэглэлийг зах, агуулах нээхэд татна.
+const lateArt=['shed','well','solar','dish','bike'],idleArt=n=>!artSeen&&lateArt.includes(n)&&!state.layout.some(i=>i.type===n)&&buildMode.selection?.type!==n;let artSeen=false;
+function showArt(){if(!artSeen){artSeen=true;for(const n of lateArt)startArtwork(art(n));}}
 function deferredArtwork(){
 const decor=key=>ambientNames.filter(n=>n.startsWith(key+'-'));
-return [...ambientNames.slice(0,4),...decor(seasonKey),...artNames.filter(n=>!firstArt.has(art(n))&&!ambientNames.includes(n)),...ambientNames.slice(4,6)].map(art);
+return [...ambientNames.slice(0,4),...decor(seasonKey),...artNames.filter(n=>!firstArt.has(art(n))&&!ambientNames.includes(n)&&!idleArt(n)),...ambientNames.slice(4,6)].map(art);
 }
 for(const item of [...state.layout,...(buildMode.selection?[buildMode.selection]:[])]){
 if(item.type==='pen')for(const side of ['back','front'])firstArt.add(art('pen-'+state.capacity+'-'+side));
@@ -520,7 +523,7 @@ else firstArt.add(art(['gerBig','gerSmall'].includes(item.type)?'ger':item.type)
 }
 let firstPending=artNames.map(art).filter(n=>firstArt.has(n)).length;
 function startArtwork(name){if(/^pen-[46]-/.test(name)&&!name.startsWith('pen-'+state.capacity+'-'))return;if(artwork[name]&&!artwork[name].src)artwork[name].src=name==='icons'?'assets/icons.webp':'assets/v5/'+name+'.webp';}
-function syncSeasonArtwork(){terrainNames[4]=art('rock');for(const name of seasonalNames){storageArt(name);startArtwork(art(name));}for(const n of deferredArtwork())startArtwork(n);}
+function syncSeasonArtwork(){terrainNames[4]=art('rock');for(const name of seasonalNames){storageArt(name);if(!idleArt(name))startArtwork(art(name));}for(const n of deferredArtwork())startArtwork(n);}
 if(typeof Image!=='undefined'){
 for(const name of [...Object.keys(SPRITES),'icons']){
 const img=new Image();artwork[name]=img;img.failed=false;let settled=false;
